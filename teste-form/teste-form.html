@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Teste formulario</title>
+</head>
+
+<body>
+    <form class="formulario-compras">
+        <input type="text" name="" id="item">
+        <button type="submit">adicionar</button>
+    </form>
+    <ul></ul>
+
+
+    <script>
+        const formulario = document.querySelector('.formulario-compras');
+        const campoDoProduto = document.querySelector('#item');
+        const lista = document.querySelector('ul');
+        const itensDaCompra = JSON.parse(localStorage.getItem("itensDaCompra")) || [];
+
+        function adicionarNaLista(texto) {
+            const itemNovo = document.createElement("li");
+            itemNovo.textContent = texto;
+            lista.appendChild(itemNovo);
+        }
+
+        itensDaCompra.forEach((produto) => {            
+            adicionarNaLista(produto);
+        });
+
+        formulario.addEventListener("submit", function (event) {
+            event.preventDefault();
+            const campoDoProdutoLimpo = campoDoProduto.value.trim();
+            if (campoDoProdutoLimpo === '') {
+                return;
+            }
+            adicionarNaLista(campoDoProdutoLimpo);
+            itensDaCompra.push(campoDoProdutoLimpo);
+            localStorage.setItem("itensDaCompra", JSON.stringify(itensDaCompra));
+            campoDoProduto.value = '';
+        });
+
+    </script>
+</body>
+
+</html>
